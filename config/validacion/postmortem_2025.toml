@@ -1,0 +1,15 @@
+# Ensayo de `lolml postmortem` con Worlds 2025 (comprueba que la Crystal Ball da
+# lo mismo que la validación del 14-oct-2026: 11 de 18). Uso:
+#   uv run lolml postmortem --config config/validacion/postmortem_2025.toml --no-guardar
+torneo = "Worlds 2025 (ensayo)"
+liga = "WLDs"
+emision = "2025-10-14"
+hasta = "2025-11-10"
+crystalball = "config/validacion/crystalball_2025.toml"
+crystalball_json = "crystalball_validacion.json"
+rol_mvp = "bot"   # Gumayusi (Leaguepedia)
+
+[fases]
+playin = "2025-10-14"
+suizo = "2025-10-15"
+eliminatorias = "2025-10-28"

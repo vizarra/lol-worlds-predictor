@@ -1,0 +1,88 @@
+# VALIDACIÓN: la Crystal Ball aplicada a Worlds 2025 con datos hasta su inicio.
+# Generado a partir de config/crystalball_2026.toml; mismas preguntas y modelo.
+
+torneo = "WLDs 2025 Crystal Ball (validación)"
+corte = "2025-10-14"
+suizo = "config/validacion/suizo_2025.toml"
+bracket = "config/validacion/bracket_2025.toml"
+parche = "15.20"          # parche de Worlds 2025 en OE
+es_worlds = true          # efecto Worlds en la duración
+fearless = true
+
+[modelo.jugadores]
+vida_media_dias = 90.0
+prior_minutos = 300.0     # ≈ 10 partidas a la media del rol
+prior_muertes = 30.0
+prior_asistencias = 60.0
+
+[modelo.campeones]
+vida_media_parches = 3.0
+prior_winrate = 10.0
+prior_minutos = 300.0
+
+[modelo.duracion]
+anios_internacionales = 3   # 2022–2025, antes del corte
+
+[calibracion]
+# Eventos Fearless anteriores al 14-oct-2025: FST, MSI y EWC 2025 (Worlds 2025 es el objetivo).
+desde = 2025
+rejilla_serie = [0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6]
+rejilla_bo1 = [1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0, 3.2, 3.4, 3.6, 3.8, 4.0]
+n_rep = 60
+
+[calibracion_partida]
+desde = 2022   # internacionales 2022–2025 anteriores al corte
+
+[mvp_finales]
+# MVP de la final de Worlds (oficial desde 2014; 2012–2013 sin premio).
+# Fuentes: Leaguepedia MatchSchedule.MVP (CC BY-SA) y, donde falta o discrepa, Hotspawn
+# («Every Worlds Finals MVP in League of Legends History») y WeCoach («All LoL Worlds
+# Winners Over the Years»), que coinciden en todos los años.
+# - 2017: Leaguepedia pone a Ambition; Hotspawn y WeCoach dicen Ruler (ADC). Se usa Ruler.
+# - 2018 y 2021: los aportó el usuario; confirmados por Inven Global y Sheep Esports.
+# - 2022: el usuario indicó Zeka (mid); esports.gg («DRX Kingen named 2022 League of Legends
+#   Worlds finals MVP»), Hotspawn y WeCoach dicen Kingen (top). Se usa Kingen.
+# - 2014: Mata (apoyo), vacío en Leaguepedia; Hotspawn.
+2014 = { jugador = "Mata", rol = "sup" }
+2015 = { jugador = "MaRin", rol = "top" }
+2016 = { jugador = "Faker", rol = "mid" }
+2017 = { jugador = "Ruler", rol = "bot" }
+2018 = { jugador = "Ning", rol = "jng" }
+2019 = { jugador = "Tian", rol = "jng" }
+2020 = { jugador = "Canyon", rol = "jng" }
+2021 = { jugador = "Scout", rol = "mid" }
+2022 = { jugador = "Kingen", rol = "top" }
+2023 = { jugador = "Zeus", rol = "top" }
+2024 = { jugador = "Faker", rol = "mid" }
+2025 = { jugador = "Gumayusi", rol = "bot" }
+suavizado = 1.0   # previa de Dirichlet por rol
+
+[preguntas]
+p2 = { linaje = "LCS" }
+p3 = { equipos = ["Hanwha Life Esports", "T1"] }
+p4 = { cara_a_cara = ["Gumayusi", "Ruler"] }  # equivalente 2025: Peyz no jugó Worlds 2025
+p5 = { jugador = "Faker", base = 616, objetivo = 700 }
+# P9: máximo de kills por partida (NB desplazada) con efecto Worlds, año y Δ del BT;
+# entre 45 % y 55 % se responde «No».
+p9 = { umbral = 15, modelo = "max_kills", zona_dudosa = [0.45, 0.55], si_dudosa = "No" }
+p10 = { umbral = 450 }
+p17 = { campeon = "Teemo", si = "Verdadero, creo en el Código de los Exploradores.", no = "Falso. Nunca." }
+campeones = { minimo_partidas = 5 }
+jugadores = { minimo_comparar = 5 }  # P6–P8 sin mínimo; se muestra la elección con mínimo 5
+
+[preguntas.p18]
+# «Más de 120» se trata como ≥ 120 (120 exacto no está en ningún tramo del juego).
+tramos = [
+  { etiqueta = "0-99", desde = 0, hasta = 99 },
+  { etiqueta = "100-104", desde = 100, hasta = 104 },
+  { etiqueta = "105-109", desde = 105, hasta = 109 },
+  { etiqueta = "110-114", desde = 110, hasta = 114 },
+  { etiqueta = "115-119", desde = 115, hasta = 119 },
+  { etiqueta = "Más de 120", desde = 120, hasta = 1000 },
+]
+
+[validacion]
+liga = "WLDs"
+hasta = "2025-11-10"
+rol_mvp = "bot"   # Gumayusi (Leaguepedia)
+fases = { playin = "2025-10-14", suizo = "2025-10-15", eliminatorias = "2025-10-28" }

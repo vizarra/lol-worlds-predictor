@@ -1,0 +1,5 @@
+# Play-In de Worlds 2025: una sola serie Bo5 (T1 3-1 IG, 14-oct). Validación.
+torneo = "WLDs 2025 Play-In"
+best_of = 5
+formato = "A"
+ronda1 = [["T1", "Invictus Gaming"]]

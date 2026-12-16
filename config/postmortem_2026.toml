@@ -1,0 +1,21 @@
+# Post-mortem de Worlds 2026: `uv run lolml postmortem`.
+# Predicciones emitidas el 11-oct-2026 (tabla predictions y data/gold/crystalball_2026.json)
+# frente al torneo real. Requiere el CSV de 2026 de Oracle's Elixir con el torneo completo.
+torneo = "Worlds 2026"
+liga = "WLDs"
+emision = "2026-10-11"
+hasta = "2026-11-16"      # la final se jugó el 14-nov-2026
+crystalball = "config/crystalball_2026.toml"
+
+# MVP de la final: Knight (BLG), calle central. BLG ganó 3-1 a Gen.G el 14-nov-2026.
+# Fuentes (consultadas el 16-dic-2026): Wikipedia, «2026 League of Legends World
+# Championship final»; gaming.net, «Worlds 2026 Final: BLG Beat Gen.G 3–1 as Knight Wins
+# MVP»; ESPOGRID (note.com). No se encontró la página oficial de Riot con el premio.
+rol_mvp = "mid"
+
+# PENDIENTE: fecha de inicio de cada fase, a partir de los datos reales (primer día de
+# partidas de cada fase en `oe_team`, league = 'WLDs'). Sin [fases] el comando no se ejecuta.
+# [fases]
+# playin = "2026-10-.."
+# suizo = "2026-10-.."
+# eliminatorias = "2026-1.-.."

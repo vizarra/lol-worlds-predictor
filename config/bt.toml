@@ -1,0 +1,10 @@
+# Hiperparámetros elegidos por `lolml backtest` (torneos de ajuste 2017–2022).
+
+[bt]
+vida_media = 730.0  # días
+C = 0.1
+peso_internacional = 10.0
+
+[elo_mejor]  # mejor Elo congelado de la misma rejilla, solo como referencia
+k = 16.0
+alpha = 0.1

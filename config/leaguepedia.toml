@@ -1,0 +1,5 @@
+# Leaguepedia (lol.fandom.com, API Cargo). Datos CC BY-SA: atribuir a Leaguepedia.
+# El contacto del User-Agent sale de la variable de entorno LOLML_CONTACTO (no se versiona).
+pausa = 3.0          # segundos mínimos entre peticiones reales
+intentos = 6         # reintentos ante límite de peticiones, 429 o 5xx
+espera_max = 300.0   # tope de la espera exponencial entre reintentos (s)

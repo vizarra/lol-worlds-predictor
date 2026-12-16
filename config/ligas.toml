@@ -1,0 +1,44 @@
+# Lista fija de ligas y torneos que entran en los ratings (Elo y siguientes).
+# Códigos tal como aparecen en la columna `league` de Oracle's Elixir.
+# `linaje`: liga doméstica a la que pertenece (nivel propio en el Bradley–Terry);
+# vacío = no es doméstica (internacionales, LTA conjunta).
+# `desde`/`hasta` se refieren al `year` de OE (etiqueta de temporada), inclusive.
+# Fuera: segundo nivel, copas nacionales (KeSPA Cup, Demacia Cup), torneos de
+# selecciones y códigos sin identificar. Decidido el 2026-10-11 tras el inventario.
+
+ligas = [
+  # --- Primer nivel ---
+  { codigo = "LCK", linaje = "LCK",    region = "Corea",          tipo = "primer_nivel", desde = 2016, hasta = 2026 },
+  { codigo = "LPL", linaje = "LPL",    region = "China",          tipo = "primer_nivel", desde = 2016, hasta = 2026 },
+  { codigo = "EU LCS", linaje = "LEC", region = "EMEA",           tipo = "primer_nivel", desde = 2016, hasta = 2018 },
+  { codigo = "LEC", linaje = "LEC",    region = "EMEA",           tipo = "primer_nivel", desde = 2016, hasta = 2026, nota = "2016-2018: Regional Finals de EU LCS" },
+  { codigo = "NA LCS", linaje = "LCS", region = "Norteamérica",   tipo = "primer_nivel", desde = 2016, hasta = 2018 },
+  { codigo = "LCS", linaje = "LCS",    region = "Norteamérica",   tipo = "primer_nivel", desde = 2016, hasta = 2026, nota = "2016-2018: Regional Finals de NA LCS; sin LCS en 2025" },
+  { codigo = "LTA N", linaje = "LCS",  region = "Norteamérica",   tipo = "primer_nivel", desde = 2025, hasta = 2025 },
+  { codigo = "LTA S", linaje = "CBLOL",  region = "Brasil",         tipo = "primer_nivel", desde = 2025, hasta = 2025 },
+  { codigo = "LTA",    region = "Américas",       tipo = "primer_nivel", desde = 2025, hasta = 2025, nota = "fases conjuntas Norte-Sur" },
+  { codigo = "CBLOL", linaje = "CBLOL",  region = "Brasil",         tipo = "primer_nivel", desde = 2016, hasta = 2026, nota = "sin CBLOL en 2025" },
+  { codigo = "LCP", linaje = "LCP",    region = "Asia-Pacífico",  tipo = "primer_nivel", desde = 2025, hasta = 2026 },
+  { codigo = "LMS", linaje = "PCS",    region = "Asia-Pacífico",  tipo = "primer_nivel", desde = 2016, hasta = 2019 },
+  { codigo = "PCS", linaje = "PCS",    region = "Asia-Pacífico",  tipo = "primer_nivel", desde = 2020, hasta = 2024, nota = "desde 2025, liga de acceso bajo la LCP" },
+  { codigo = "GPL", linaje = "GPL",    region = "Asia-Pacífico",  tipo = "primer_nivel", desde = 2016, hasta = 2018, nota = "Sudeste Asiático, predecesora de la PCS" },
+  { codigo = "VCS", linaje = "VCS",    region = "Vietnam",        tipo = "primer_nivel", desde = 2016, hasta = 2024, nota = "desde 2025, liga de acceso bajo la LCP" },
+  { codigo = "LJL", linaje = "LJL",    region = "Japón",          tipo = "primer_nivel", desde = 2016, hasta = 2024, nota = "desde 2025, liga de acceso bajo la LCP" },
+  { codigo = "LLN", linaje = "LLN",    region = "Latinoamérica",  tipo = "primer_nivel", desde = 2016, hasta = 2018 },
+  { codigo = "CLS", linaje = "CLS",    region = "Latinoamérica",  tipo = "primer_nivel", desde = 2016, hasta = 2018 },
+  { codigo = "LLA", linaje = "LLA",    region = "Latinoamérica",  tipo = "primer_nivel", desde = 2019, hasta = 2024 },
+  { codigo = "TCL", linaje = "TCL",    region = "Turquía",        tipo = "primer_nivel", desde = 2016, hasta = 2026 },
+  { codigo = "LCL", linaje = "LCL",    region = "CEI",            tipo = "primer_nivel", desde = 2016, hasta = 2022 },
+  { codigo = "OPL", linaje = "LCO",    region = "Oceanía",        tipo = "primer_nivel", desde = 2016, hasta = 2020 },
+  { codigo = "LCO", linaje = "LCO",    region = "Oceanía",        tipo = "primer_nivel", desde = 2021, hasta = 2026 },
+
+  # --- Internacionales ---
+  { codigo = "WLDs",   region = "Internacional",  tipo = "internacional", desde = 2016, hasta = 2026, nota = "algunos años incluye clasificatorios regionales (p. ej. LPL 2026)" },
+  { codigo = "MSI",    region = "Internacional",  tipo = "internacional", desde = 2016, hasta = 2026 },
+  { codigo = "FST",    region = "Internacional",  tipo = "internacional", desde = 2025, hasta = 2026, nota = "First Stand" },
+  { codigo = "EWC",    region = "Internacional",  tipo = "internacional", desde = 2024, hasta = 2026, nota = "Esports World Cup" },
+  { codigo = "MSC",    region = "Internacional",  tipo = "internacional", desde = 2020, hasta = 2020, nota = "Mid-Season Cup LPL-LCK" },
+  { codigo = "IWCI",   region = "Internacional",  tipo = "internacional", desde = 2016, hasta = 2016, nota = "International Wildcard Invitational" },
+  { codigo = "IEM",    region = "Internacional",  tipo = "internacional", desde = 2016, hasta = 2017 },
+  { codigo = "Rift Rivals", region = "Internacional", tipo = "internacional", desde = 2017, hasta = 2019, fuente = "leaguepedia", nota = "NO está en Oracle's Elixir: se traerá de Leaguepedia en la sesión 2" },
+]

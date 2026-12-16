@@ -1,0 +1,3 @@
+gameid,date,game,league,year,blue,red,blue_name,red_name,blue_win,n_blue,n_red,suma_result,sin_equipo,motivo
+ESPORTSTMNT01_3408461,2023-08-04 08:57:00,2,LCK,2023,oe:team:c75f1f337fc5867914749d438a4871d,oe:team:ce499dea30cfce118f4fe85da0227e8,Liiv SANDBOX,T1,0,1,1,0.0,0,resultado;
+ESPORTSTMNT01_2592108,2021-12-07 11:45:39,,VCS,2021,,oe:team:9cae7677cd0dbcc1cd86653870b73c2,,GAM Esports,0,1,1,1.0,1,sin_equipo;sin_game;

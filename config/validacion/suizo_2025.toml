@@ -1,0 +1,27 @@
+# Fase suiza de Worlds 2025 con la ronda 1 real (15-oct, de OE). Validación.
+torneo = "WLDs 2025 Swiss"
+regla_bo = "plan"
+playin = "config/validacion/playin_2025.toml"
+hueco = "GANADOR_PLAYIN"
+
+[bombos]
+# Solo para listar los equipos: la ronda 1 va fija abajo.
+"1" = ["Team Secret Whales", "CTBC Flying Oyster", "KT Rolster", "Bilibili Gaming"]
+"2" = ["FlyQuest", "Hanwha Life Esports", "G2 Esports", "Gen.G"]
+"3" = ["Vivo Keyd Stars", "Fnatic", "Movistar KOI", "100 Thieves"]
+"4" = ["GANADOR_PLAYIN", "Anyone's Legend", "Top Esports", "PSG Talon"]
+
+[ronda1]
+cruces = [
+  ["Team Secret Whales", "Vivo Keyd Stars"],
+  ["CTBC Flying Oyster", "Fnatic"],
+  ["KT Rolster", "Movistar KOI"],
+  ["Bilibili Gaming", "100 Thieves"],
+  ["FlyQuest", "GANADOR_PLAYIN"],
+  ["Hanwha Life Esports", "Anyone's Legend"],
+  ["G2 Esports", "Top Esports"],
+  ["Gen.G", "PSG Talon"],
+]
+
+[pickem]
+cupos = { "3-0" = 2, "0-3" = 2, "avanza" = 5 }

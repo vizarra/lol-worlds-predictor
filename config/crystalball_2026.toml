@@ -1,0 +1,88 @@
+# Crystal Ball de Worlds 2026 (cierra ~15-oct). Mismas simulaciones y semilla que
+# `swiss` y `bracket`: Play-In → fase suiza → eliminatorias.
+
+torneo = "WLDs 2026 Crystal Ball"
+suizo = "config/suizo_2026.toml"
+bracket = "config/bracket_2026.toml"
+parche = "16.20"          # el 26.20 de Worlds = 16.20 en Oracle's Elixir
+es_worlds = true          # efecto Worlds en la duración
+fearless = true           # Worlds 2025 y todo el primer nivel 2025–26 ya lo eran
+
+[modelo.jugadores]
+vida_media_dias = 90.0
+prior_minutos = 300.0     # ≈ 10 partidas a la media del rol
+prior_muertes = 30.0
+prior_asistencias = 60.0
+
+[modelo.campeones]
+vida_media_parches = 3.0
+prior_winrate = 10.0
+prior_minutos = 300.0
+
+[modelo.duracion]
+# log(minutos) = a + b·Δ + c·Δ² + residuo real, Δ = fuerza BT ganador − perdedor (walk-forward).
+# Datos: temporada del corte + eventos internacionales de los últimos `anios_internacionales`.
+anios_internacionales = 3
+
+[calibracion]
+# τ (concentración de picks/bans), uno para Bo1 y otro para partidas de series, ajustados a
+# los campeones distintos de TODOS los eventos internacionales Fearless desde `desde`
+# anteriores al corte (WLDs, MSI, EWC, FST; evento = último bloque de fechas, sin
+# clasificatorios). Se descartan los que no son Fearless (algún campeón repetido en una serie).
+desde = 2025
+rejilla_serie = [0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6]
+rejilla_bo1 = [1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0, 3.2, 3.4, 3.6, 3.8, 4.0]
+n_rep = 60
+
+[calibracion_partida]
+# P9 y P10: tasa por partida (≥ umbral de algún jugador) en los eventos internacionales
+# (WLDs, MSI, EWC, FST) desde `desde` anteriores al corte.
+desde = 2023
+
+[mvp_finales]
+# MVP de la final de Worlds (oficial desde 2014; 2012–2013 sin premio).
+# Fuentes: Leaguepedia MatchSchedule.MVP (CC BY-SA) y, donde falta o discrepa, Hotspawn
+# («Every Worlds Finals MVP in League of Legends History») y WeCoach («All LoL Worlds
+# Winners Over the Years»), que coinciden en todos los años.
+# - 2017: Leaguepedia pone a Ambition; Hotspawn y WeCoach dicen Ruler (ADC). Se usa Ruler.
+# - 2018 y 2021: los aportó el usuario; confirmados por Inven Global y Sheep Esports.
+# - 2022: el usuario indicó Zeka (mid); esports.gg («DRX Kingen named 2022 League of Legends
+#   Worlds finals MVP»), Hotspawn y WeCoach dicen Kingen (top). Se usa Kingen.
+# - 2014: Mata (apoyo), vacío en Leaguepedia; Hotspawn.
+2014 = { jugador = "Mata", rol = "sup" }
+2015 = { jugador = "MaRin", rol = "top" }
+2016 = { jugador = "Faker", rol = "mid" }
+2017 = { jugador = "Ruler", rol = "bot" }
+2018 = { jugador = "Ning", rol = "jng" }
+2019 = { jugador = "Tian", rol = "jng" }
+2020 = { jugador = "Canyon", rol = "jng" }
+2021 = { jugador = "Scout", rol = "mid" }
+2022 = { jugador = "Kingen", rol = "top" }
+2023 = { jugador = "Zeus", rol = "top" }
+2024 = { jugador = "Faker", rol = "mid" }
+2025 = { jugador = "Gumayusi", rol = "bot" }
+suavizado = 1.0   # previa de Dirichlet por rol
+
+[preguntas]
+p2 = { linaje = "LCS" }
+p3 = { equipos = ["Hanwha Life Esports", "T1"] }
+p4 = { cara_a_cara = ["Peyz", "Gumayusi"] }  # cara a cara (100 pts), no ranking
+p5 = { jugador = "Faker", base = 616, objetivo = 700 }
+# P9: máximo de kills por partida (NB desplazada) con efecto Worlds, año y Δ del BT;
+# entre 45 % y 55 % se responde «No».
+p9 = { umbral = 15, modelo = "max_kills", zona_dudosa = [0.45, 0.55], si_dudosa = "No", respuesta_fija = "No", nota = "Casi una moneda al aire: los modelos discrepan (P(Sí) 43 % por eventos con efecto Worlds; 64 % con el máximo de kills por partida, que sobreestima la cola en Worlds: 1,8 previstas frente a 0 reales en 2023–2025). En Worlds 2023–2025 nadie llegó a 15 kills (0 de 303 partidas). Se fija «No»." }
+p10 = { umbral = 450 }
+p17 = { campeon = "Teemo", si = "Verdadero, creo en el Código de los Exploradores.", no = "Falso. Nunca." }
+campeones = { minimo_partidas = 5 }
+jugadores = { minimo_comparar = 5 }  # P6–P8 sin mínimo; se muestra la elección con mínimo 5
+
+[preguntas.p18]
+# «Más de 120» se trata como ≥ 120 (120 exacto no está en ningún tramo del juego).
+tramos = [
+  { etiqueta = "0-99", desde = 0, hasta = 99 },
+  { etiqueta = "100-104", desde = 100, hasta = 104 },
+  { etiqueta = "105-109", desde = 105, hasta = 109 },
+  { etiqueta = "110-114", desde = 110, hasta = 114 },
+  { etiqueta = "115-119", desde = 115, hasta = 119 },
+  { etiqueta = "Más de 120", desde = 120, hasta = 1000 },
+]

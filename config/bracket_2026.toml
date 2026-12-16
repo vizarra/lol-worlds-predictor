@@ -1,0 +1,25 @@
+# Eliminatorias de Worlds 2026 (cuartos, semifinales y final en Bo5). Picks: antes del 3-nov.
+# Fuente: lolesports.com/en-US/news/worlds-2026-primer. Nombres = `teamname` de OE.
+
+torneo = "WLDs 2026 Knockout"
+best_of = 5
+# Sin cruces oficiales, el cuadro sale de las simulaciones de esta fase suiza.
+suizo = "config/suizo_2026.toml"
+
+[sorteo]
+# Confirmado: los dos 3-0 se cruzan con dos de los 3-2; los otros cuatro, entre sí por sorteo.
+# SIN CONFIRMAR para 2026:
+mitades_opuestas = true   # los dos 3-0 en mitades distintas (Q1 y Q3)
+misma_region = true       # se permiten cruces de la misma región en cuartos
+
+[cuadro]
+# Rellenar tras el sorteo de cuartos, en orden de casilla:
+# Q1 y Q2 → semifinal 1; Q3 y Q4 → semifinal 2. Por ejemplo:
+# cuartos = [["Gen.G", "Top Esports"], ["T1", "Dplus Kia"], ...]
+# Vacío = cuadro provisional sorteado en cada simulación (sin optimizador de picks).
+cuartos = []
+
+[pickem]
+# Puntos por acierto en cada ronda. CONFIRMAR en lolesports.com/pickems.
+# 1-1-1: un punto por serie acertada · 0-0-1: solo el campeón.
+puntos = { cuartos = 1, semis = 1, final = 1 }

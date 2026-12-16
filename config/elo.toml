@@ -1,0 +1,27 @@
+# Parámetros del Elo. K y alpha se editan a mano (ajuste en la sesión 2).
+# La sección [ventaja_azul] la regenera `lolml elo` con los datos.
+
+[elo]
+k = 24.0
+alpha = 0.25  # regresión a la media en cada 1 de enero
+media = 1500.0
+ventaja_azul_inicial = 0.0  # puntos para la 1ª temporada (sin previas)
+
+[ventaja_azul]
+# winrate del lado azul por temporada (año natural) en las ligas de la lista fija.
+# usada_pts = ventaja aplicada en esa temporada, estimada con las ANTERIORES.
+global_winrate = 0.5357
+global_pts = 24.87  # para predecir partidas futuras
+
+[ventaja_azul.por_temporada]
+"2016" = { partidas = 3165, winrate = 0.5321, pts = 22.31, usada_pts = 0.00 }
+"2017" = { partidas = 3835, winrate = 0.5604, pts = 42.15, usada_pts = 22.31 }
+"2018" = { partidas = 3963, winrate = 0.5415, pts = 28.91, usada_pts = 33.16 }
+"2019" = { partidas = 3592, winrate = 0.5393, pts = 27.33, usada_pts = 31.62 }
+"2020" = { partidas = 3524, winrate = 0.5287, pts = 19.94, usada_pts = 30.56 }
+"2021" = { partidas = 3707, winrate = 0.5163, pts = 11.34, usada_pts = 28.49 }
+"2022" = { partidas = 3731, winrate = 0.5264, pts = 18.36, usada_pts = 25.56 }
+"2023" = { partidas = 3674, winrate = 0.5354, pts = 24.63, usada_pts = 24.51 }
+"2024" = { partidas = 3422, winrate = 0.5286, pts = 19.92, usada_pts = 24.52 }
+"2025" = { partidas = 2866, winrate = 0.5279, pts = 19.42, usada_pts = 24.04 }
+"2026" = { partidas = 2940, winrate = 0.5565, pts = 39.40, usada_pts = 23.67 }

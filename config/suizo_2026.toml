@@ -1,0 +1,27 @@
+# Fase suiza de Worlds 2026 (Allen, TX, 23–31 de octubre). Sorteo de la ronda 1: 18-oct.
+# Fuente: lolesports.com/en-US/news/worlds-2026-primer. Nombres = `teamname` de OE.
+
+torneo = "WLDs 2026 Swiss"
+# "plan": Bo3 si el cruce decide clasificación o eliminación (2-x o x-2), Bo1 el resto.
+# "bo3" / "bo1": todos iguales. CONFIRMAR con el reglamento antes del 23-oct.
+regla_bo = "plan"
+# Plaza del ganador del Play-In: se simula en cada iteración con config/playin_2026.toml
+playin = "config/playin_2026.toml"
+hueco = "GANADOR_PLAYIN"
+
+[bombos]
+"1" = ["Gen.G", "Anyone's Legend", "Team Liquid", "G2 Esports"]
+"2" = ["LØS", "Team Secret Whales", "Hanwha Life Esports", "Bilibili Gaming"]
+"3" = ["LYON", "Movistar KOI", "T1", "Top Esports"]
+"4" = ["CTBC Flying Oyster", "Invictus Gaming", "Dplus Kia", "GANADOR_PLAYIN"]
+
+[ronda1]
+# Rellenar el 18-oct con los 8 cruces oficiales, p. ej.:
+# cruces = [["Gen.G", "Dplus Kia"], ...]
+# Vacío = se simula el sorteo (1v4, 2v3, sin misma región) en cada iteración.
+cruces = []
+
+[pickem]
+# CONFIRMAR en lolesports.com/pickems cuando abran los picks (18-oct).
+cupos = { "3-0" = 2, "0-3" = 2, "avanza" = 5 }
+avanza_incluye_3_0 = false

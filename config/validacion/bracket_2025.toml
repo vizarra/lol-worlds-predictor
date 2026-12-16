@@ -1,0 +1,14 @@
+# Eliminatorias de Worlds 2025: cuadro sorteado en cada simulación. Validación.
+torneo = "WLDs 2025 Knockout"
+best_of = 5
+suizo = "config/validacion/suizo_2025.toml"
+
+[sorteo]
+mitades_opuestas = true
+misma_region = true
+
+[cuadro]
+cuartos = []
+
+[pickem]
+puntos = { cuartos = 1, semis = 1, final = 1 }

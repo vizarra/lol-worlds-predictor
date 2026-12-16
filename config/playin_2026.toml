@@ -1,0 +1,14 @@
+# Play-In de Worlds 2026 (Los Ángeles, 15–18 de octubre). Sorteo del 10 de octubre.
+# Fuentes: strafe.com y sheepesports.com (FURIA-MVK y C9-KC). LOS ganó el CBLOL 3-2 a FURIA.
+# Nombres tal como aparecen en `teamname` de Oracle's Elixir.
+
+torneo = "WLDs 2026 Play-In"
+best_of = 5
+# A: doble eliminación con gran final (ganador superior vs ganador inferior), sin reinicio.
+# B: el ganador de la final superior se clasifica directamente (comprobación).
+formato = "A"
+
+ronda1 = [
+  ["FURIA", "MVK Esports"],
+  ["Cloud9", "Karmine Corp"],
+]

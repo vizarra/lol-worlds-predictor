@@ -1,0 +1,24 @@
+# Datos: nunca en git (propiedad de Riot / Oracle's Elixir, no se redistribuyen)
+data/*
+# Excepción: índices y anotaciones curadas a mano (no regenerables, sin datos crudos)
+!data/descargas.csv
+!data/inventario.csv
+!data/excepciones_elo.csv
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Herramientas
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+mlruns/
+
+# Sistema
+.DS_Store
+Thumbs.db
