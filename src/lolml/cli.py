@@ -260,7 +260,11 @@ def evaluar(
 
 
 @app.command()
-def informe() -> None:
+def informe(
+    idioma: Annotated[
+        str, typer.Option(help="es (README) o en: la versión inglesa añade .en al nombre.")
+    ] = "es",
+) -> None:
     """Gráficos del README (docs/img/) a partir de los CSV de `lolml evaluar`."""
     import pandas as pd
 
@@ -275,11 +279,21 @@ def informe() -> None:
     if faltan:
         typer.echo(f"Faltan {faltan} en data/gold: ejecuta antes `lolml evaluar`.", err=True)
         raise typer.Exit(1)
+    if idioma not in I.TXT:
+        typer.echo(f"Idioma no admitido: {idioma}. Opciones: {', '.join(I.TXT)}.", err=True)
+        raise typer.Exit(1)
     img = paths.ROOT / "docs" / "img"
+    sufijo = "" if idioma == "es" else f".{idioma}"
     hechos = [
-        I.comparacion(pd.read_csv(paths.GOLD / "evaluacion_resumen.csv"), img / "comparacion.png"),
+        I.comparacion(
+            pd.read_csv(paths.GOLD / "evaluacion_resumen.csv"),
+            img / f"comparacion{sufijo}.png",
+            idioma=idioma,
+        ),
         I.calibracion(
-            pd.read_csv(paths.GOLD / "evaluacion_calibracion.csv"), img / "calibracion.png"
+            pd.read_csv(paths.GOLD / "evaluacion_calibracion.csv"),
+            img / f"calibracion{sufijo}.png",
+            idioma=idioma,
         ),
     ]
     for h in hechos:

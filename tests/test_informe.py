@@ -27,9 +27,21 @@ def test_genera_los_dos_png(tmp_path):
     )
     a = I.comparacion(res, tmp_path / "img" / "comparacion.png")
     b = I.calibracion(cal, tmp_path / "img" / "calibracion.png")
-    for p in (a, b):
+    c = I.comparacion(res, tmp_path / "img" / "comparacion.en.png", idioma="en")
+    d = I.calibracion(cal, tmp_path / "img" / "calibracion.en.png", idioma="en")
+    for p in (a, b, c, d):
         assert p.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
 
 
 def test_coma_decimal():
     assert I._coma(0.6251, 3) == "0,625"
+
+
+def test_coma_decimal_segun_idioma():
+    assert I._coma(0.6251, 3, "en") == "0.625"
+    assert I._coma(65.42, 1, "es") == "65,4"
+
+
+def test_textos_en_los_dos_idiomas():
+    assert set(I.TXT["es"]) == set(I.TXT["en"])
+    assert set(I.NOMBRES["es"]) == set(I.NOMBRES["en"])
